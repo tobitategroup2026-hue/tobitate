@@ -40,6 +40,7 @@ body { font-family:'Hiragino Sans','Meiryo',sans-serif; background:#EFEFEF; padd
 .card input:focus, .card textarea:focus, .card select:focus {
   border-color:#1A1A1A; outline:none;
 }
+.note { font-size:10px; color:#888; margin-top:6px; line-height:1.6; }
 .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 
 /* 写真 */
@@ -59,6 +60,38 @@ body { font-family:'Hiragino Sans','Meiryo',sans-serif; background:#EFEFEF; padd
 .photo-box .ph-label { font-size:10px; color:#AAA; text-align:center; z-index:1; }
 .photo-box .ph-icon  { font-size:26px; margin-bottom:4px; }
 .photo-box input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; }
+
+.photo-box .ph-del {
+  position:absolute; top:5px; right:5px; z-index:3;
+  width:26px; height:26px; border-radius:50%; border:none;
+  background:rgba(26,26,26,.75); color:#fff; font-size:14px; line-height:26px;
+  text-align:center; cursor:pointer; display:none;
+}
+.photo-box.has .ph-del { display:block; }
+.photo-hint { font-size:10px; color:#888; margin-top:8px; line-height:1.6; }
+
+/* 写真調整モーダル */
+#crop-modal {
+  display:none; position:fixed; inset:0; z-index:100;
+  background:rgba(0,0,0,.82); align-items:center; justify-content:center; padding:16px;
+}
+#crop-modal.open { display:flex; }
+.crop-wrap { width:100%; max-width:460px; background:#fff; border-radius:14px; padding:14px; }
+.crop-title { font-size:13px; font-weight:500; text-align:center; margin-bottom:4px; }
+.crop-sub { font-size:10.5px; color:#888; text-align:center; margin-bottom:10px; }
+.crop-frame {
+  width:100%; aspect-ratio:4/3; background:#222; border-radius:8px;
+  overflow:hidden; position:relative; touch-action:none;
+}
+.crop-frame canvas { width:100%; height:100%; display:block; touch-action:none; cursor:grab; }
+.crop-zoom { display:flex; align-items:center; gap:10px; margin:12px 2px 4px; font-size:12px; color:#444; }
+.crop-zoom input[type=range] { flex:1; accent-color:#1A1A1A; }
+.crop-btns { display:grid; grid-template-columns:1fr 1.4fr; gap:10px; margin-top:12px; }
+.crop-btns button {
+  border:none; border-radius:10px; padding:13px; font-size:14px; font-family:inherit; cursor:pointer;
+}
+.crop-btns .cancel { background:#EEE; color:#333; }
+.crop-btns .ok { background:#1A1A1A; color:#fff; font-weight:500; }
 
 /* 印刷ボタン */
 .print-btn {
@@ -124,6 +157,11 @@ body { font-family:'Hiragino Sans','Meiryo',sans-serif; background:#EFEFEF; padd
   font-size:13px; color:#1A1A1A; font-weight:500;
 }
 
+.pp-info-cell .hand {
+  font-size:8.5px; color:#888; margin-top:6px;
+  border-bottom:1px solid #999; padding-bottom:12px;
+}
+
 /* セクション */
 .pp-section { margin-bottom:10px; }
 .pp-sec-title {
@@ -182,8 +220,14 @@ body { font-family:'Hiragino Sans','Meiryo',sans-serif; background:#EFEFEF; padd
   </div>
 
   <div class="card">
-    <label>お子さまのお名前</label>
-    <input type="text" id="i_name" placeholder="例：田中 さくら">
+    <label>お子さまのお名前（仮名）</label>
+    <select id="i_name">
+      <option value="とびたて 花子">とびたて 花子</option>
+      <option value="とびたて 太郎">とびたて 太郎</option>
+      <option value="とびたて 桜">とびたて 桜</option>
+      <option value="とびたて 大空">とびたて 大空</option>
+    </select>
+    <div class="note">※ 本名は入力しません。印刷後、紙に手書きしてください。</div>
   </div>
 
   <div class="card">
@@ -195,8 +239,10 @@ body { font-family:'Hiragino Sans','Meiryo',sans-serif; background:#EFEFEF; padd
       <div>
         <label>コース</label>
         <select id="i_course">
-          <option value="半日（9:00〜13:00）">半日（9〜13時）</option>
-          <option value="1日（9:00〜15:30）">1日（9〜15:30）</option>
+          <option value="半日（8:30〜12:30）">半日（8:30〜12:30）</option>
+          <option value="1日（8:30〜15:30）">1日（8:30〜15:30）</option>
+          <option value="半日・ミルクのみ（8:30〜12:00）">0歳ミルク 半日（8:30〜12:00）</option>
+          <option value="1日・ミルクのみ（8:30〜15:00）">0歳ミルク 1日（8:30〜15:00）</option>
         </select>
       </div>
     </div>
@@ -204,7 +250,7 @@ body { font-family:'Hiragino Sans','Meiryo',sans-serif; background:#EFEFEF; padd
 
   <div class="card">
     <label>担当保育士</label>
-    <input type="text" id="i_staff" placeholder="例：早野 由紀">
+    <input type="text" id="i_staff" placeholder="例：〇〇先生">
   </div>
 
   <div class="card">
@@ -237,13 +283,16 @@ body { font-family:'Hiragino Sans','Meiryo',sans-serif; background:#EFEFEF; padd
         <div class="ph-icon">📷</div>
         <div class="ph-label">写真1をタップ</div>
         <input type="file" accept="image/*" onchange="loadPhoto(this,1)">
+        <button type="button" class="ph-del" onclick="delPhoto(1)" aria-label="写真1を削除">×</button>
       </div>
       <div class="photo-box" id="box2">
         <div class="ph-icon">📷</div>
         <div class="ph-label">写真2をタップ</div>
         <input type="file" accept="image/*" onchange="loadPhoto(this,2)">
+        <button type="button" class="ph-del" onclick="delPhoto(2)" aria-label="写真2を削除">×</button>
       </div>
     </div>
+    <div class="photo-hint">写真を選ぶと、印刷される範囲（4:3）に合わせて位置と大きさを調整できます。大きな写真は自動で軽くします。</div>
   </div>
 
   <div class="card">
@@ -252,6 +301,20 @@ body { font-family:'Hiragino Sans','Meiryo',sans-serif; background:#EFEFEF; padd
   </div>
 
   <button class="print-btn" onclick="doPrint()">🖨　印刷する</button>
+</div>
+
+<!-- ======== 写真調整 ======== -->
+<div id="crop-modal">
+  <div class="crop-wrap">
+    <div class="crop-title">写真の位置と大きさ</div>
+    <div class="crop-sub">指でドラッグ＝移動 ／ ピンチ・スライダー＝拡大縮小</div>
+    <div class="crop-frame"><canvas id="cropCanvas"></canvas></div>
+    <div class="crop-zoom"><span>小</span><input type="range" id="zoom" min="1" max="4" step="0.01" value="1"><span>大</span></div>
+    <div class="crop-btns">
+      <button type="button" class="cancel" onclick="closeCrop()">やめる</button>
+      <button type="button" class="ok" onclick="applyCrop()">この範囲で決定</button>
+    </div>
+  </div>
 </div>
 
 <!-- ======== 印刷用ページ ======== -->
@@ -273,6 +336,7 @@ body { font-family:'Hiragino Sans','Meiryo',sans-serif; background:#EFEFEF; padd
     <div class="pp-info-cell">
       <div class="lbl">お子さまのお名前</div>
       <div class="val" id="p_name">—</div>
+      <div class="hand">お名前（手書き）：</div>
     </div>
     <div class="pp-info-cell">
       <div class="lbl">利用日</div>
@@ -338,20 +402,125 @@ const t = new Date();
 document.getElementById('i_date').value =
   `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
 
+const OUT_W = 1200, OUT_H = 900;   // 出力サイズ（4:3）
+let crop = { num:0, img:null, zoom:1, ox:0, oy:0, W:0, H:0, dpr:1 };
+const cv = document.getElementById('cropCanvas');
+const cx = cv.getContext('2d');
+const zoomEl = document.getElementById('zoom');
+
 function loadPhoto(input, num) {
   const file = input.files[0];
+  input.value = '';                       // 同じ写真を選び直せるように
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    photos[num] = e.target.result;
-    const box = document.getElementById(`box${num}`);
-    box.querySelector('.ph-icon').style.display = 'none';
-    box.querySelector('.ph-label').style.display = 'none';
-    let img = box.querySelector('img');
-    if (!img) { img = document.createElement('img'); box.prepend(img); }
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => { URL.revokeObjectURL(url); openCrop(num, img); };
+  img.onerror = () => { URL.revokeObjectURL(url); alert('この写真は読み込めませんでした。別の写真をお試しください。'); };
+  img.src = url;
+}
+
+function openCrop(num, img) {
+  crop.num = num; crop.img = img; crop.zoom = 1; crop.ox = 0; crop.oy = 0;
+  zoomEl.value = 1;
+  document.getElementById('crop-modal').classList.add('open');
+  const r = cv.getBoundingClientRect();
+  crop.dpr = window.devicePixelRatio || 1;
+  crop.W = r.width; crop.H = r.height;
+  cv.width = Math.round(r.width * crop.dpr);
+  cv.height = Math.round(r.height * crop.dpr);
+  drawCrop();
+}
+
+function baseScale(W, H) { return Math.max(W / crop.img.naturalWidth, H / crop.img.naturalHeight); }
+
+function clampOffset(W, H) {
+  const sc = baseScale(W, H) * crop.zoom;
+  const dw = crop.img.naturalWidth * sc, dh = crop.img.naturalHeight * sc;
+  const mx = Math.max(0, (dw - W) / 2), my = Math.max(0, (dh - H) / 2);
+  crop.ox = Math.min(mx, Math.max(-mx, crop.ox));
+  crop.oy = Math.min(my, Math.max(-my, crop.oy));
+}
+
+function paint(ctx, W, H) {
+  const sc = baseScale(W, H) * crop.zoom;
+  const dw = crop.img.naturalWidth * sc, dh = crop.img.naturalHeight * sc;
+  ctx.fillStyle = '#222'; ctx.fillRect(0, 0, W, H);
+  ctx.drawImage(crop.img, W/2 + crop.ox*(W/crop.W) - dw/2, H/2 + crop.oy*(H/crop.H) - dh/2, dw, dh);
+}
+
+function drawCrop() {
+  clampOffset(crop.W, crop.H);
+  cx.setTransform(crop.dpr, 0, 0, crop.dpr, 0, 0);
+  paint(cx, crop.W, crop.H);
+}
+
+// ドラッグ移動・ピンチ拡大縮小
+const pts = new Map();
+let pinchStart = null;
+cv.addEventListener('pointerdown', e => {
+  cv.setPointerCapture(e.pointerId);
+  pts.set(e.pointerId, { x:e.clientX, y:e.clientY });
+  if (pts.size === 2) {
+    const [a, b] = [...pts.values()];
+    pinchStart = { d: Math.hypot(a.x-b.x, a.y-b.y), z: crop.zoom };
+  }
+});
+cv.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId)) return;
+  const prev = pts.get(e.pointerId);
+  const cur = { x:e.clientX, y:e.clientY };
+  if (pts.size === 1) {
+    crop.ox += cur.x - prev.x; crop.oy += cur.y - prev.y;
+  } else if (pts.size === 2 && pinchStart) {
+    pts.set(e.pointerId, cur);
+    const [a, b] = [...pts.values()];
+    const d = Math.hypot(a.x-b.x, a.y-b.y);
+    crop.zoom = Math.min(4, Math.max(1, pinchStart.z * d / pinchStart.d));
+    zoomEl.value = crop.zoom;
+  }
+  pts.set(e.pointerId, cur);
+  drawCrop();
+});
+['pointerup','pointercancel'].forEach(t => cv.addEventListener(t, e => {
+  pts.delete(e.pointerId); pinchStart = null;
+}));
+cv.addEventListener('wheel', e => {
+  e.preventDefault();
+  crop.zoom = Math.min(4, Math.max(1, crop.zoom * (e.deltaY < 0 ? 1.08 : 0.92)));
+  zoomEl.value = crop.zoom; drawCrop();
+}, { passive:false });
+zoomEl.addEventListener('input', () => { crop.zoom = parseFloat(zoomEl.value); drawCrop(); });
+
+function closeCrop() {
+  document.getElementById('crop-modal').classList.remove('open');
+  crop.img = null;
+}
+
+function applyCrop() {
+  const out = document.createElement('canvas');
+  out.width = OUT_W; out.height = OUT_H;
+  const octx = out.getContext('2d');
+  clampOffset(crop.W, crop.H);
+  paint(octx, OUT_W, OUT_H);
+  const data = out.toDataURL('image/jpeg', 0.85);
+  photos[crop.num] = data;
+  const box = document.getElementById(`box${crop.num}`);
+  box.querySelector('.ph-icon').style.display = 'none';
+  box.querySelector('.ph-label').style.display = 'none';
+  let im = box.querySelector('img');
+  if (!im) { im = document.createElement('img'); box.prepend(im); }
+  im.src = data;
+  box.classList.add('has');
+  closeCrop();
+}
+
+function delPhoto(num) {
+  photos[num] = null;
+  const box = document.getElementById(`box${num}`);
+  const im = box.querySelector('img'); if (im) im.remove();
+  box.querySelector('.ph-icon').style.display = '';
+  box.querySelector('.ph-label').style.display = '';
+  box.classList.remove('has');
 }
 
 function formatDate(str) {
