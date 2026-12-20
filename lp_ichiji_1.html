@@ -1,397 +1,191 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>一時預かり | とびたて！保育園</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一時預かり かんたんガイド｜とびたて！保育園</title>
+<meta name="claude:search" content="保育園の一時預かりの空き状況カレンダーと、料金・時間・予約・キャンセル・持ち物などのよくある質問を検索して確認できるページ。0歳と1歳以上の空きを○△×で週ごとに表示し、LINE予約ボタンがある。写真が背景に溶ける、クリームと緑のやわらかいデザイン。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --cream: #faf7f2;
-    --warm-white: #fff9f4;
-    --stone: #c8b89a;
-    --sage: #7a9e7e;
-    --text: #2d2826;
-    --muted: #8a7e72;
-    --border: #e8e0d4;
-    --gold: #B8965A;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:'Noto Serif JP',serif; background:var(--cream); color:var(--text); line-height:1.8; -webkit-font-smoothing:antialiased; }
-
-  .hero { background:#1A1815; padding:72px 32px 64px; text-align:center; position:relative; overflow:hidden; }
-  .hero::before { content:''; position:absolute; top:0;left:0;right:0; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
-  .hero-label { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:0.5em; color:var(--gold); margin-bottom:20px; text-transform:uppercase; }
-  .hero h1 { font-family:'Noto Serif JP',serif; font-weight:200; font-size:clamp(22px,5vw,34px); color:#EDE6DB; letter-spacing:0.1em; margin-bottom:16px; line-height:1.7; }
-  .hero h1 em { font-style:italic; font-family:'Cormorant Garamond',serif; color:var(--gold); }
-  .divider { width:32px; height:1px; background:var(--gold); margin:24px auto; }
-  .hero-sub { font-size:12px; color:#C8BFB0; line-height:2; letter-spacing:0.1em; }
-
-  section { padding:56px 32px; }
-  .section-label { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:0.4em; color:var(--gold); margin-bottom:8px; text-transform:uppercase; }
-  .section-title { font-size:20px; font-weight:300; color:var(--text); margin-bottom:32px; letter-spacing:0.05em; }
-
-  /* こんな方へ */
-  .for-whom { background:var(--warm-white); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
-  .for-list { list-style:none; }
-  .for-list li { padding:16px 0; border-bottom:1px solid var(--border); font-size:14px; color:var(--text); display:flex; align-items:flex-start; gap:16px; line-height:1.8; }
-  .for-list li:last-child { border-bottom:none; }
-  .for-list .dot { color:var(--sage); font-size:18px; margin-top:2px; flex-shrink:0; }
-
-  /* 登録料 */
-  .registration { background:var(--cream); }
-  .reg-card { background:var(--warm-white); border:1px solid var(--border); border-radius:4px; padding:28px; position:relative; }
-  .reg-card::before { content:''; position:absolute; top:-1px;left:28px;width:48px;height:2px;background:var(--gold); }
-  .reg-amount { font-family:'Cormorant Garamond',serif; font-size:36px; color:var(--text); margin:12px 0 8px; }
-  .reg-amount small { font-size:14px; color:var(--muted); font-family:'Noto Serif JP',serif; }
-  .reg-note { font-size:12px; color:var(--sage); line-height:2; margin-top:12px; padding-top:12px; border-top:1px solid var(--border); }
-
-  /* 料金 */
-  .price-section { background:var(--cream); padding-top:0; }
-  .price-card { background:var(--warm-white); border:1px solid var(--border); border-radius:4px; padding:32px 28px; margin-bottom:16px; position:relative; }
-  .price-card::before { content:''; position:absolute; top:-1px;left:28px;width:48px;height:2px;background:var(--gold); }
-  .price-card-label { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:0.3em; color:var(--gold); margin-bottom:4px; text-transform:uppercase; }
-  .price-card-title { font-size:17px; font-weight:400; color:var(--text); margin-bottom:16px; }
-  .price-row { display:flex; justify-content:space-between; align-items:flex-start; padding:14px 0; border-bottom:1px solid #f5f0ea; font-size:13px; gap:12px; }
-  .price-row:last-child { border-bottom:none; }
-  .price-row .type { color:var(--muted); line-height:1.8; }
-  .price-row .type small { display:block; font-size:11px; color:var(--stone); margin-top:2px; }
-  .price-row .amount { font-family:'Cormorant Garamond',serif; font-size:22px; color:var(--text); white-space:nowrap; }
-  .price-row .amount span { font-size:12px; color:var(--muted); font-family:'Noto Serif JP',serif; }
-  .price-badge { display:inline-block; background:rgba(122,158,126,0.1); color:var(--sage); font-size:10px; padding:2px 8px; border-radius:2px; margin-top:4px; margin-right:4px; }
-  .price-badge.gold { background:rgba(184,150,90,0.1); color:var(--gold); }
-  .price-note { font-size:11px; color:var(--muted); line-height:2; margin-top:16px; padding-top:16px; border-top:1px solid var(--border); }
-
-  /* 回数券 */
-  .coupon-card { background:#f0f7f1; border:1px solid rgba(122,158,126,0.3); border-radius:4px; padding:28px; margin-bottom:16px; }
-  .coupon-title { font-size:15px; font-weight:400; color:var(--text); margin-bottom:16px; }
-  .coupon-row { display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid rgba(122,158,126,0.15); font-size:13px; }
-  .coupon-row:last-of-type { border-bottom:none; }
-  .coupon-row .type { color:var(--muted); }
-  .coupon-row .amount { font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--text); }
-  .coupon-row .amount span { font-size:11px; color:var(--muted); font-family:'Noto Serif JP',serif; }
-  .coupon-tag { background:var(--sage); color:#fff; font-size:10px; padding:2px 8px; border-radius:2px; margin-left:8px; }
-  .coupon-note { font-size:11px; color:var(--muted); line-height:2.2; margin-top:16px; padding-top:16px; border-top:1px solid rgba(122,158,126,0.2); }
-
-  /* LINE btn */
-  .line-btn-wrap { text-align:center; margin:28px 0 8px; }
-  .line-sub { font-size:11px; color:var(--muted); text-align:center; margin-top:8px; }
-
-  /* キャンセル */
-  .cancel-section { background:var(--warm-white); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
-  .cancel-row { display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--border); font-size:13px; }
-  .cancel-row:last-child { border-bottom:none; }
-  .cancel-row .timing { color:var(--muted); }
-  .cancel-row .fee { color:var(--text); font-weight:400; }
-  .cancel-note { font-size:11px; color:var(--muted); line-height:2; margin-top:16px; }
-
-  /* 延長 */
-  .extension { background:var(--cream); }
-  .ext-card { background:var(--warm-white); border:1px solid var(--border); border-radius:4px; padding:24px 28px; }
-  .ext-row { display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid #f5f0ea; font-size:13px; }
-  .ext-row:last-of-type { border-bottom:none; }
-  .ext-note { font-size:11px; color:var(--muted); line-height:2; margin-top:12px; padding-top:12px; border-top:1px solid var(--border); }
-
-  /* 特徴 */
-  .features { background:var(--warm-white); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
-  .feature-item { padding:20px 0; border-bottom:1px solid var(--border); display:flex; gap:20px; align-items:flex-start; }
-  .feature-item:last-child { border-bottom:none; }
-  .feature-num { font-family:'Cormorant Garamond',serif; font-size:28px; color:var(--stone); line-height:1; flex-shrink:0; margin-top:4px; }
-  .feature-text h4 { font-size:14px; font-weight:400; color:var(--text); margin-bottom:4px; letter-spacing:0.05em; }
-  .feature-text p { font-size:12px; color:var(--muted); line-height:1.8; }
-
-  /* 流れ */
-  .flow { background:var(--cream); }
-  .flow-step { display:flex; gap:20px; padding:16px 0; align-items:flex-start; }
-  .step-num { font-family:'Cormorant Garamond',serif; font-size:22px; color:var(--sage); flex-shrink:0; width:32px; text-align:center; line-height:1; margin-top:4px; }
-  .step-content h4 { font-size:14px; font-weight:400; color:var(--text); margin-bottom:2px; }
-  .step-content p { font-size:12px; color:var(--muted); line-height:1.8; }
-  .step-arrow { text-align:center; color:var(--border); font-size:18px; padding:4px 0; }
-
-  /* CTA */
-  .cta { background:#1A1815; padding:64px 32px; text-align:center; }
-  .cta h2 { font-family:'Noto Serif JP',serif; font-weight:200; font-size:20px; color:#EDE6DB; margin-bottom:8px; letter-spacing:0.08em; line-height:1.8; }
-  .cta p { font-size:12px; color:#C8BFB0; margin-bottom:36px; line-height:2; }
-  .cta-note { font-size:11px; color:var(--muted); line-height:2; margin-top:16px; }
-
-  /* フッター */
-  .footer { background:var(--cream); padding:40px 32px; text-align:center; border-top:1px solid var(--border); }
-  .footer-name { font-size:15px; font-weight:300; color:var(--text); margin-bottom:8px; letter-spacing:0.1em; }
-  .footer-info { font-size:11px; color:var(--muted); line-height:2.2; }
-
-  @media (max-width:600px) {
-    .price-row { flex-wrap:wrap; }
-  }
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#13211a);--card:light-dark(#ffffff,#1a2b21);--ink:light-dark(#1f2a24,#eef3ea);--sub:light-dark(#4b5a51,#b9c7bc);--g:light-dark(#3e6b4f,#8cc29d);--gl:light-dark(#eef4ea,#1d3326);--y:#f2c14e;--yl:light-dark(#fff4d6,#3a3020);--line:#06c755;--no:light-dark(#b8b0a6,#6b6660)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{line-height:1.3;margin:0;text-wrap:balance}
+.w{max-width:760px;margin:0 auto;padding:0 16px}
+html{scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<!-- HERO -->
-<div class="hero">
-  <p class="hero-label">Tobitatsu Hoikuen · Temporary Care</p>
-  <h1>働いていなくても、<br>週1日からでも。<br>まず<em>1日だけ</em>、試してみませんか。</h1>
-  <div class="divider"></div>
-  <p class="hero-sub">
-    福岡県春日市 · 0〜2歳 · 少人数制<br>
-    オーガニック給食 · 腸活 · 発酵食育
-  </p>
+<style>
+.top img{display:block;width:100%;height:min(34vh,300px);object-fit:cover;object-position:50% 40%;-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 100%);mask-image:linear-gradient(180deg,#000 40%,transparent 100%)}
+.top .w{margin-top:-70px;position:relative;text-align:center}
+.top b{display:inline-block;background:var(--bg);color:var(--g);border-radius:999px;padding:4px 14px;font-size:14px}
+.top h1{font-size:30px;margin:8px 0 6px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.jump a{text-decoration:none;color:var(--g);font-weight:900;background:var(--card);border:2px solid var(--gl);border-radius:999px;padding:8px 16px;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<header class="top">
+<img src="img/paint.jpg" alt="">
+<div class="w">
+<b>とびたて！保育園</b>
+<h1>一時預かり<br>かんたんガイド</h1>
+<div class="jump"><a href="#aki">空き状況</a><a href="#ryokin">料金・時間</a><a href="#yoyaku">予約のしかた</a><a href="#qa">よくある質問</a></div>
 </div>
+</header>
 
-<!-- こんな方へ -->
-<section class="for-whom">
-  <p class="section-label">For Whom</p>
-  <h2 class="section-title">こんなご家庭へ</h2>
-  <ul class="for-list">
-    <li><span class="dot">·</span>少しだけ自分の時間がほしいママへ</li>
-    <li><span class="dot">·</span>就労していなくても預けていいの？と思っていた方へ</li>
-    <li><span class="dot">·</span>食や環境にこだわりたいご家庭へ</li>
-    <li><span class="dot">·</span>仕事復帰前に、園に慣れさせたい方へ</li>
-    <li><span class="dot">·</span>通院・習い事・リフレッシュに</li>
-    <li><span class="dot">·</span>月極保育を検討中で、まず試してみたい方へ</li>
-  </ul>
-</section>
+<style>
+section{padding:28px 0}
+section h2{font-size:23px;color:var(--g);margin-bottom:10px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--sub);margin-bottom:10px}
+.mon{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 10px}
+.mon b{font-size:20px}
+.mon button{border:2px solid var(--gl);background:var(--card);color:var(--g);border-radius:999px;min-height:44px;min-width:44px;font:inherit;font-weight:900;cursor:pointer}
+.mon button:disabled{opacity:.35;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.cal .h{text-align:center;font-weight:900;color:var(--sub);font-size:14px}
+.d{background:var(--card);border-radius:14px;padding:6px 4px;text-align:center;border:2px solid var(--gl);min-height:84px}
+.d .n{font-weight:900;font-size:15px}
+.d .r{display:flex;justify-content:center;gap:4px;font-size:12px;color:var(--sub);line-height:1.5}
+.d .r i{font-style:normal;font-weight:900;font-size:15px;width:1.2em}
+.o{color:#2e8b57}.t{color:#d08a00}.x{color:var(--no)}
+.d.off{background:transparent;border-style:dashed;color:var(--no)}
+.d .m{font-size:11px;color:var(--sub);line-height:1.3}
+.d.empty{visibility:hidden}
+.upd{font-size:13px;color:var(--sub);margin-top:8px}
+.cta{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;background:var(--line);color:#fff;font-weight:900;text-decoration:none;margin-top:16px}
+.sample{display:inline-block;font-size:12px;background:var(--yl);border-radius:8px;padding:2px 8px;margin-left:6px;color:var(--sub)}
+</style>
+<section id="aki"><div class="w">
+<h2>空き状況</h2>
+<div class="legend"><span><b class="o">○</b> 空きあり</span><span><b class="t">△</b> 残りわずか</span><span><b class="x">×</b> 満員</span><span>上段：0歳　下段：1歳以上</span></div>
+<div class="mon"><button id="prev" aria-label="前の月">◀</button><b id="mtitle"></b><button id="next" aria-label="次の月">▶</button></div>
+<div class="cal" id="cal"></div>
+<p class="upd" id="upd"></p>
+<a class="cta" href="https://lin.ee/OFWq8jl">空いている日をLINEで予約する</a>
+</div></section>
 
-<!-- 児童登録料 -->
-<section class="registration">
-  <p class="section-label">Registration</p>
-  <h2 class="section-title">児童登録料</h2>
-  <div class="reg-card">
-    <p style="font-size:13px;color:var(--muted);">初回のみ必要です</p>
-    <p class="reg-amount">¥3,000<small> / 一回のみ</small></p>
-    <p class="reg-note">
-      ✦ ご入園いただく際は、入園金より差し引かれます。<br>
-      ✦ 登録後、ご予約が可能になります。
-    </p>
-  </div>
-</section>
+<style>
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden}
+.tbl th,.tbl td{padding:12px 12px;border-bottom:1px solid var(--gl);text-align:left;vertical-align:top}
+.tbl th small,.tbl td small{color:var(--sub);font-weight:500;font-size:13px}
+.tbl th{width:42%;color:var(--sub);font-weight:700;background:var(--gl)}
+.tbl td b{font-size:17px}
+.fill{background:#ffe58a;color:#1f2a24;border-radius:6px;padding:0 6px;font-weight:700}
+</style>
+<section id="ryokin" style="background:var(--gl)"><div class="w">
+<h2>料金・時間</h2>
+<table class="tbl">
+<tr><th>半日（給食つき）<br><small>8:30〜12:30</small></th><td><b>5,000円</b></td></tr>
+<tr><th>1日（給食つき）<br><small>8:30〜15:30</small></th><td><b>8,000円</b></td></tr>
+<tr><th>半日（給食なし）<br><small>8:30〜11:00<br>0歳ミルクの方は8:30〜12:00</small></th><td><b>3,500円</b></td></tr>
+<tr><th>1日（給食なし）<br><small>お弁当・おやつ持ち込みの方 8:30〜15:30<br>0歳ミルクの方は8:30〜15:00</small></th><td><b>5,000円</b></td></tr>
+<tr><th>回数券<br><small>給食つき専用</small></th><td><b>5回 24,000円</b><br><b>10回 45,000円</b><br><small>1枚で半日（給食つき）1回。1日（給食つき）は1枚＋3,000円。給食なしのご利用には使えません。購入から3か月有効</small></td></tr>
+<tr><th>はじめての方</th><td>児童登録料 <b>3,000円</b></td></tr>
+<tr><th>お支払い</th><td>PayPay（当日の朝までに決済）<br>または現金（当日の朝までにお振込み、または手渡し）</td></tr>
+<tr><th>キャンセル</th><td>2日前まで：<b>無料</b><br>前日：<b>50%</b><br>当日・連絡なし：<b>100%</b><br><small>体調不良で当日の朝8:00までにご連絡いただいた場合は、1か月以内の空いている日に1回振替できます</small></td></tr>
+<tr><th>対象</th><td>生後6か月から</td></tr>
+</table>
+</div></section>
 
-<!-- 料金 -->
-<section class="price-section">
-  <p class="section-label">Price</p>
-  <h2 class="section-title">ご利用料金</h2>
+<style>
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{background:var(--card);border-radius:18px;padding:14px 16px 14px 60px;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.steps b{display:block}
+.steps a{color:var(--g);font-weight:900}
+</style>
+<section id="yoyaku"><div class="w">
+<h2>予約のしかた</h2>
+<ol class="steps">
+<li><b>空き状況を見る</b>このページの上のカレンダーで、空いている日を確かめてください。</li>
+<li><b>LINEで予約する</b>ご希望の日、お子さまのお名前と月齢、半日か1日かを送ってください。翌月分の予約は毎月15日から受け付けます（15日が土日の場合は次の平日から）。</li>
+<li><b>はじめての方は食材チェックを送る</b><a href="food.html">食材チェック</a>をスマホでして、LINEで送ってください。はじめての方は<a href="nagare.html">慣らしの流れ</a>もご覧ください。</li>
+<li><b>園から確定のお返事</b>月齢と空きを確認して、LINEでお返事します。</li>
+</ol>
+</div></section>
 
-  <!-- ミルクのみ -->
-  <div class="price-card">
-    <p class="price-card-label">Milk Only · 0歳〜</p>
-    <h3 class="price-card-title">ミルク対応コース</h3>
-    <div class="price-row">
-      <div class="type">
-        半日
-        <small>8:30〜12:00（3.5時間）</small>
-      </div>
-      <div class="amount">¥3,500<span></span></div>
-    </div>
-    <div class="price-row">
-      <div class="type">
-        1日
-        <small>8:30〜14:30（5.5時間）</small>
-      </div>
-      <div class="amount">¥5,000<span></span></div>
-    </div>
-    <p class="price-note">ミルクはご持参ください。</p>
-  </div>
+<style>
+#qa{background:var(--gl)}
+.search{width:100%;font:inherit;font-size:16px;border:2px solid var(--g);border-radius:999px;padding:12px 18px;min-height:50px;background:var(--card);color:var(--ink);margin-bottom:12px}
+details{background:var(--card);border-radius:16px;padding:14px 18px;margin-bottom:8px}
+summary{font-weight:900;cursor:pointer;min-height:28px}
+details p{margin:8px 0 0;color:var(--sub)}
+.none{color:var(--sub);text-align:center}
+</style>
+<section id="qa"><div class="w">
+<h2>よくある質問</h2>
+<input class="search" id="q" type="search" placeholder="キーワードで探す（例：キャンセル、熱、持ち物）" aria-label="よくある質問を検索">
+<div id="faq"></div>
+<p class="none" id="none" hidden>見つかりませんでした。LINEで気軽に聞いてください。</p>
+</div></section>
 
-  <!-- 食事付き -->
-  <div class="price-card">
-    <p class="price-card-label">With Meal · 離乳食以降</p>
-    <h3 class="price-card-title">給食・おやつ付きコース</h3>
-    <div class="price-row">
-      <div class="type">
-        半日
-        <small>8:30〜12:30</small>
-        <span class="price-badge">麹おやつ</span>
-        <span class="price-badge gold">オーガニック給食</span>
-      </div>
-      <div class="amount">¥5,000<span></span></div>
-    </div>
-    <div class="price-row">
-      <div class="type">
-        1日
-        <small>8:30〜15:30</small>
-        <span class="price-badge">麹おやつ</span>
-        <span class="price-badge gold">オーガニック給食</span>
-        <span class="price-badge">午睡付き</span>
-      </div>
-      <div class="amount">¥8,000<span></span></div>
-    </div>
-    <p class="price-note">午前午後の手作り麹おやつ・オーガニック給食付き。</p>
-  </div>
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bg);border-top:2px solid var(--gl);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bar a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;font-weight:900;text-decoration:none;font-size:15px}
+</style>
+<div class="bar"><a href="https://lin.ee/OFWq8jl" style="background:#06c755;color:#fff">LINEで予約・相談</a><a href="#aki" style="background:#f2c14e;color:#1f2a24">空き状況を見る</a></div>
 
-  <!-- 回数券 -->
-  <div class="coupon-card">
-    <h3 class="coupon-title">回数券（食事付きコース対象）</h3>
-    <div class="coupon-row">
-      <span class="type">5回券</span>
-      <span class="amount">¥24,000<span> 1回あたり¥4,800</span></span>
-    </div>
-    <div class="coupon-row">
-      <span class="type">10回券 <span class="coupon-tag">1回分まるごと無料</span></span>
-      <span class="amount">¥45,000<span> 1回あたり¥4,500</span></span>
-    </div>
-    <p class="coupon-note">
-      · 有効期限：購入から3ヶ月<br>
-      · ごきょうだいでの利用OK<br>
-      · 返金・換金不可<br>
-      · キャンセル料発生時は回数券から相当分を消化
-    </p>
-  </div>
-
-  <!-- LINEボタン -->
-  <div class="line-btn-wrap">
-    <a href="https://lin.ee/OFWq8jl" target="_blank">
-      <img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="友だち追加" height="36" border="0">
-    </a>
-    <p class="line-sub">ご予約はLINEで。利用日の3日前まで。</p>
-  </div>
-</section>
-
-<!-- キャンセルポリシー -->
-<section class="cancel-section">
-  <p class="section-label">Cancel Policy</p>
-  <h2 class="section-title">キャンセルポリシー</h2>
-  <div class="cancel-row">
-    <span class="timing">2日前まで</span>
-    <span class="fee">無料</span>
-  </div>
-  <div class="cancel-row">
-    <span class="timing">前日</span>
-    <span class="fee">50%</span>
-  </div>
-  <div class="cancel-row">
-    <span class="timing">当日・無断キャンセル</span>
-    <span class="fee">100%</span>
-  </div>
-  <p class="cancel-note">※ 災害・警報時は無料キャンセル可能です。</p>
-</section>
-
-<!-- 延長料金 -->
-<section class="extension">
-  <p class="section-label">Extension</p>
-  <h2 class="section-title">延長料金</h2>
-  <div class="ext-card">
-    <div class="ext-row">
-      <span style="color:var(--muted);">お迎えがコース終了時間を過ぎた場合</span>
-      <span style="font-family:'Cormorant Garamond',serif;font-size:20px;">30分ごと ¥500</span>
-    </div>
-    <p class="ext-note">
-      園の時計を基準とします。<br>
-      例：終了時間の1分超過〜30分 = ¥500 / 31分〜60分 = ¥1,000
-    </p>
-  </div>
-</section>
-
-<!-- とびたての特徴 -->
-<section class="features">
-  <p class="section-label">Features</p>
-  <h2 class="section-title">とびたて！保育園について</h2>
-  <div class="feature-item">
-    <span class="feature-num">1</span>
-    <div class="feature-text">
-      <h4>腸活を軸にした一日のルーティン</h4>
-      <p>食べる時間・眠る時間・起きる時間を固定し、自律神経と腸内環境を整えます。このリズムが夜の入眠をスムーズにし、子どもの心とからだの安定をつくります。</p>
-    </div>
-  </div>
-  <div class="feature-item">
-    <span class="feature-num">2</span>
-    <div class="feature-text">
-      <h4>「根」から整うオーガニック給食</h4>
-      <p>福岡県内の自然栽培米・オーガニック食材を麹調味料で仕上げた給食。添加物ゼロ、食べるだけで腸活になる手作りおやつも毎日提供します。</p>
-    </div>
-  </div>
-  <div class="feature-item">
-    <span class="feature-num">3</span>
-    <div class="feature-text">
-      <h4>夢中になれる遊び環境</h4>
-      <p>モンテッソーリや発達段階に合わせて厳選されたおもちゃ。声かけを極力控え、子どもが自ら集中できる環境をつくります。</p>
-    </div>
-  </div>
-  <div class="feature-item">
-    <span class="feature-num">4</span>
-    <div class="feature-text">
-      <h4>ベビーヨガ・体幹タイム（週1回）</h4>
-      <p>0歳は元ダンサー監修のベビーヨガ、1〜2歳は体幹タイムを週1回実施。からだの土台を、遊びの中でつくります。</p>
-    </div>
-  </div>
-  <div class="feature-item">
-    <span class="feature-num">5</span>
-    <div class="feature-text">
-      <h4>「なぜ？」を大切にする保育</h4>
-      <p>レッジョ・エミリアの考え方を参考に、答えを先回りせず子ども自身の好奇心と探究心を育てます。自然素材・本物体験を大切にします。</p>
-    </div>
-  </div>
-</section>
-
-<!-- ご利用の流れ -->
-<section class="flow">
-  <p class="section-label">Flow</p>
-  <h2 class="section-title">ご利用の流れ</h2>
-  <div class="flow-step">
-    <span class="step-num">1</span>
-    <div class="step-content">
-      <h4>公式LINEにお問い合わせ</h4>
-      <p>ご希望日とお子さまの年齢・コースをお送りください。</p>
-    </div>
-  </div>
-  <div class="step-arrow">↓</div>
-  <div class="flow-step">
-    <span class="step-num">2</span>
-    <div class="step-content">
-      <h4>児童登録（¥3,000・初回のみ）</h4>
-      <p>お子さまの情報をご登録いただきます。ご入園の際は入園金より差し引かれます。</p>
-    </div>
-  </div>
-  <div class="step-arrow">↓</div>
-  <div class="flow-step">
-    <span class="step-num">3</span>
-    <div class="step-content">
-      <h4>初回面談（約30分・はじめての方）</h4>
-      <p>園の空間・保育士と会っていただきます。お子さまの様子やアレルギーなどをお伺いします。</p>
-    </div>
-  </div>
-  <div class="step-arrow">↓</div>
-  <div class="flow-step">
-    <span class="step-num">4</span>
-    <div class="step-content">
-      <h4>ご予約確定</h4>
-      <p>利用日の3日前までにLINEにてご連絡ください。</p>
-    </div>
-  </div>
-  <div class="step-arrow">↓</div>
-  <div class="flow-step">
-    <span class="step-num">5</span>
-    <div class="step-content">
-      <h4>当日お越しください 🌿</h4>
-      <p>お支払いは前日までに現金・PayPayにて。回数券の場合は初回にお支払いください。</p>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<div class="cta">
-  <h2>まず、この空気を<br>感じにきてください。</h2>
-  <p>
-    見学は無料。入園の強制はありません。<br>
-    「見学希望」とひとこと送るだけでOKです。
-  </p>
-  <a href="https://lin.ee/OFWq8jl" target="_blank">
-    <img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="友だち追加" height="40" border="0">
-  </a>
-  <p class="cta-note">
-    ご予約・お問い合わせはLINEにて承ります。<br>
-    見学のみのご相談もお気軽にどうぞ。
-  </p>
-</div>
-
-<!-- フッター -->
-<div class="footer">
-  <p class="footer-name">とびたて！保育園</p>
-  <p class="footer-info">
-    福岡県春日市若葉台東4丁目12-3<br>
-    TEL：092-984-5377<br>
-    0〜2歳 少人数制 認可外保育施設<br>
-    月極保育 · 一時預かり
-  </p>
-</div>
-
+<script>
+{
+/* ===== 空き状況の設定 =====
+   Googleスプレッドシートを「ウェブに公開」→「CSV」にしたURLを下の '' の中に貼ると、自動で読み込みます。
+   列：日付(2027/1/6), 0歳(○△×), 1歳以上(○△×), メモ(休園など)
+   URLが空のときは、下の DATA を表示します。 */
+const SHEET_CSV='';
+const DATA=`日付,0歳,1歳以上,メモ
+2027/1/5,○,○,
+2027/1/6,×,△,
+2027/1/7,△,○,
+2027/1/8,○,×,
+2027/1/12,×,○,
+2027/1/13,○,○,
+2027/1/14,×,△,
+2027/1/15,○,○,`;
+const SAMPLE=true;
+const FAQ=[
+['対象は何か月からですか？','生後6か月からお預かりできます。'],
+['当日の予約はできますか？','空きがあればお受けできる場合があります。LINEでご相談ください。'],
+['予約はいつからできますか？','翌月分を毎月15日から受け付けています（15日が土日の場合は次の平日から）。'],
+['キャンセルはいつまでですか？','2日前までは無料です。前日は50%、当日と連絡のないキャンセルは100%いただきます。体調不良で当日の朝8:00までにご連絡いただいた場合は、1か月以内の空いている日に1回振替できます。'],
+['熱があるときは？','37.5℃以上のときはお預かりできません。お預かり中に37.5℃以上になった場合は、お迎えをお願いします。'],
+['持ち物は？','帽子、靴、水筒、オムツ5枚以上、おしりふき、ループ付きタオル、汚れ物袋、着替え2組ほど。給食がある方は、回数分の小さめの乾いたおしぼり用ハンカチ。ミルクの方は、飲む分の粉ミルク（小分け）と哺乳瓶2本以上。'],
+['給食は食べられますか？','はじめての方は、食材チェックと調理員との面談のあとから給食をお出しします。給食なし（8:30〜11:00）なら、その前でもお預かりできます。'],
+['食物アレルギーがあります','面談でお話をうかがい、対応を決めます。まずはLINEでご相談ください。'],
+['回数券の有効期限は？','購入から3か月です。'],
+['回数券は何に使えますか？','給食つきのご利用に使えます。1枚で半日（給食つき）1回、1日（給食つき）は1枚＋3,000円です。給食なしのご利用には使えません（その都度のお支払いです）。'],
+['支払い方法は？','PayPay（当日の朝までに決済）、または現金（当日の朝までにお振込み、または手渡し）です。'],
+['働いていなくても使えますか？','はい。理由は問いません。'],
+['兄弟で一緒に預けられますか？','月齢によって空きが違うため、LINEでご相談ください。']
+];
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const parse=t=>t.trim().split(/\r?\n/).slice(1).map(l=>l.split(',')).filter(r=>r[0]).map(([d,a,b,m])=>{const[y,mo,da]=d.trim().split(/[\/\-]/).map(Number);return{y,mo,da,a:(a||'').trim(),b:(b||'').trim(),m:(m||'').trim()}});
+let rows=[],months=[],mi=0;
+const cls=v=>v==='○'?'o':v==='△'?'t':'x';
+const draw=()=>{const [y,mo]=months[mi]||[];if(!y){$('cal').innerHTML='<p>準備中です。</p>';return}
+ $('mtitle').innerHTML=`${y}年${mo}月`+(SAMPLE&&!SHEET_CSV?'<span class="sample">表示例</span>':'');
+ $('prev').disabled=mi<=0;$('next').disabled=mi>=months.length-1;
+ const map={};rows.filter(r=>r.y===y&&r.mo===mo).forEach(r=>map[r.da]=r);
+ let h=['月','火','水','木','金'].map(x=>`<div class="h">${x}</div>`).join('');
+ const last=new Date(y,mo,0).getDate();let first=true;
+ for(let d=1;d<=last;d++){const wd=new Date(y,mo-1,d).getDay();if(wd===0||wd===6)continue;
+  if(first){for(let k=1;k<wd;k++)h+='<div class="d empty"></div>';first=false}
+  const r=map[d];
+  if(!r){h+=`<div class="d off"><div class="n">${d}</div><div class="m">受付前</div></div>`;continue}
+  if(r.m&&!r.a&&!r.b){h+=`<div class="d off"><div class="n">${d}</div><div class="m">${esc(r.m)}</div></div>`;continue}
+  h+=`<div class="d"><div class="n">${d}</div><div class="r">0歳<i class="${cls(r.a)}">${esc(r.a||'×')}</i></div><div class="r">1歳〜<i class="${cls(r.b)}">${esc(r.b||'×')}</i></div>${r.m?`<div class="m">${esc(r.m)}</div>`:''}</div>`}
+ $('cal').innerHTML=h};
+const init=t=>{rows=parse(t);const set=new Set(rows.map(r=>r.y*100+r.mo));months=[...set].sort().map(v=>[Math.floor(v/100),v%100]);
+ const now=new Date(),cur=now.getFullYear()*100+now.getMonth()+1;const i=months.findIndex(([y,m])=>y*100+m>=cur);mi=i<0?months.length-1:i;draw()};
+$('prev').onclick=()=>{if(mi>0){mi--;draw()}};$('next').onclick=()=>{if(mi<months.length-1){mi++;draw()}};
+if(SHEET_CSV){fetch(SHEET_CSV).then(r=>r.text()).then(t=>{init(t);$('upd').textContent='最新の空き状況を表示しています。変わることがあるので、予約はLINEで確定します。'}).catch(()=>{init(DATA)})}else{init(DATA);$('upd').textContent='予約はLINEで確定します。空き状況は変わることがあります。'}
+const renderFaq=q=>{const k=q.trim();const list=FAQ.filter(([a,b])=>!k||(a+b).includes(k));$('faq').innerHTML=list.map(([a,b],i)=>`<details${k&&i===0?' open':''}><summary>${esc(a)}</summary><p>${esc(b).replace(/【(.*?)】/g,'<span class="fill">【$1】</span>')}</p></details>`).join('');$('none').hidden=list.length>0};
+$('q').addEventListener('input',e=>renderFaq(e.target.value));renderFaq('');
+}
+</script>
 </body>
 </html>
