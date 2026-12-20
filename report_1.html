@@ -220,14 +220,8 @@ body { font-family:'Hiragino Sans','Meiryo',sans-serif; background:#EFEFEF; padd
   </div>
 
   <div class="card">
-    <label>お子さまのお名前（仮名）</label>
-    <select id="i_name">
-      <option value="とびたて 花子">とびたて 花子</option>
-      <option value="とびたて 太郎">とびたて 太郎</option>
-      <option value="とびたて 桜">とびたて 桜</option>
-      <option value="とびたて 大空">とびたて 大空</option>
-    </select>
-    <div class="note">※ 本名は入力しません。印刷後、紙に手書きしてください。</div>
+    <label>お子さまのお名前</label>
+    <input type="text" id="i_name" placeholder="例：とびたて 太郎">
   </div>
 
   <div class="card">
@@ -250,7 +244,7 @@ body { font-family:'Hiragino Sans','Meiryo',sans-serif; background:#EFEFEF; padd
 
   <div class="card">
     <label>担当保育士</label>
-    <input type="text" id="i_staff" placeholder="例：〇〇先生">
+    <input type="text" id="i_staff" placeholder="例：とびたて 花子">
   </div>
 
   <div class="card">
@@ -336,7 +330,6 @@ body { font-family:'Hiragino Sans','Meiryo',sans-serif; background:#EFEFEF; padd
     <div class="pp-info-cell">
       <div class="lbl">お子さまのお名前</div>
       <div class="val" id="p_name">—</div>
-      <div class="hand">お名前（手書き）：</div>
     </div>
     <div class="pp-info-cell">
       <div class="lbl">利用日</div>
