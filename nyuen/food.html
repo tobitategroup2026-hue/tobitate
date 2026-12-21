@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>食材チェック｜とびたて！保育園</title>
+<meta name="claude:search" content="保育園の在園児の保護者が、園の給食で使う食材を初期・中期・後期・完了期と園独自の麹・だしの材料ごとにチェックし、麹調味料の使用許可と直近の家庭での食事の様子を書いて、LINEで園に送るためのフォーム。緑と黄色の明るい配色で、スマホで使いやすい大きなチェックボックスが並ぶ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13211a);--ink:light-dark(#1f2a24,#eef3ea);--sub:light-dark(#4b5a51,#b9c7bc);--g:light-dark(#3e6b4f,#8cc29d);--gl:light-dark(#e7f1e3,#1d3326);--y:#f2c14e;--yl:light-dark(#fff4d6,#3a3020);--line:#06c755}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{line-height:1.3;margin:0}
+.w{max-width:760px;margin:0 auto;padding:0 16px}
+input,textarea{font:inherit;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--gl);padding:28px 0 24px}
+header .b{font-weight:900;color:var(--g)}
+header h1{font-size:30px;margin:6px 0 10px}
+header p{margin:0;color:var(--sub)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+label.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+label.f input,textarea{border:2px solid var(--g);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);min-height:48px}
+</style>
+<header><div class="w">
+<div class="b">とびたて！保育園</div>
+<h1>食材チェック</h1>
+<p>保育園の給食で使っている食材の一覧です。ご家庭で試して問題がなかった食材にチェックしてください。確認できた食材から、園で提供していきます。最後に「確認してLINEで送る」を押すと、内容が園に届きます。</p><p style="margin-top:8px;font-size:14px"><b style="color:#e0563c">★</b>は、園の手作り調味料・だしに使う材料です。一時預かりでも給食を食べるために大切なので、先に確認をお願いします。</p><p style="margin-top:8px"><a href="kondate.html" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:#f2c14e;color:#1f2a24;font-weight:900;text-decoration:none">今月の献立を見る ▶</a></p><p style="margin-top:8px;font-size:14px">※はじめて食べる食材は、登園日の朝は避けてください。医療機関が開いている時間に、機嫌や体調のよいときにお試しください。</p>
+<div class="who">
+<label class="f">お子さまのお名前<input id="child" autocomplete="off"></label>
+<label class="f">保護者のお名前<input id="parent" autocomplete="off"></label>
+</div>
+</div></header>
+
+<style>
+nav.tabs{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--gl)}
+nav.tabs .w{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav.tabs a{flex:none;text-decoration:none;color:var(--g);font-weight:900;border:2px solid var(--gl);border-radius:999px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center}
+section{padding:24px 0}
+section h2{font-size:22px;color:var(--g);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+section h2 small{font-size:14px;color:var(--sub);font-weight:700}
+.bulk{margin:10px 0 4px;display:flex;gap:8px}
+.bulk button{border:0;background:var(--yl);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;min-height:44px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.chk{display:flex;align-items:center;gap:10px;background:var(--gl);border-radius:14px;padding:10px 12px;min-height:48px;cursor:pointer;font-weight:700;border:2px solid transparent}
+.chk input{width:22px;height:22px;accent-color:#3e6b4f;flex:none}
+.chk:has(input:checked){background:var(--yl);border-color:var(--y)}
+.hint{margin:6px 0 0;font-size:14px;color:var(--sub);background:var(--yl);border-radius:12px;padding:8px 12px}
+.star{margin-left:auto;color:#e0563c;font-size:14px}
+.cat{margin-top:14px;font-weight:900;font-size:15px;color:var(--sub)}
+</style>
+<nav class="tabs"><div class="w">
+<a href="#s0">初期</a><a href="#s1">中期</a><a href="#s2">後期</a><a href="#s3">完了期</a><a href="#s4">独自</a><a href="#koji">麹</a><a href="#home">おうちのごはん</a>
+</div></nav>
+<main class="w" id="stages"></main>
+
+<style>
+.koji{display:grid;gap:10px;margin-top:10px}
+.kr{background:var(--gl);border-radius:16px;padding:12px 14px}
+.kr b{display:block;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts label{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:700;border:2px solid transparent}
+.opts label:has(input:checked){border-color:var(--g)}
+.opts input{accent-color:#3e6b4f;width:18px;height:18px}
+.q{margin-top:16px}
+.q > b{display:block;margin-bottom:6px}
+textarea{width:100%;min-height:96px}
+</style>
+<section id="koji" class="w">
+<h2>麹調味料の使用について</h2>
+<p style="margin:6px 0 0;color:var(--sub)">園で手作りしている麹調味料です。材料の食材がすべて確認できてから、少量ずつ提供します。使ってよいものを選んでください。</p>
+<div class="koji" id="kojiList"></div>
+</section>
+
+<section id="home" class="w">
+<h2>直近のおうちでのごはん</h2>
+<p style="margin:6px 0 0;color:var(--sub)">形やかたさ、好みの様子を、園の給食に合わせるために教えてください。</p>
+<div class="q"><b>形状</b><div class="opts" id="shape"></div></div>
+<div class="q"><b>かたさ</b><div class="opts" id="hard"></div></div>
+<div class="q"><b>最近よく食べているメニュー</b><textarea id="menu" placeholder="例：おかゆ、にんじんとかぶの煮物、しらすがゆ"></textarea></div>
+<div class="q"><b>好きなもの・苦手なもの、食べるときの様子</b><textarea id="like" placeholder="例：かぼちゃが好き。葉物は吐き出すことがある。手づかみで食べたがる。"></textarea></div>
+<div class="q"><b>食べたあとに気になる様子があった食材</b><textarea id="worry" placeholder="例：トマトのあと口のまわりが少し赤くなった"></textarea></div>
+<p style="color:var(--sub);font-size:14px">食物アレルギーの診断がある場合は、このフォームとは別に面談でご相談ください。</p>
+</section>
+
+<style>
+.send{position:fixed;left:0;right:0;bottom:0;z-index:3;background:var(--bg);border-top:2px solid var(--gl);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.send .w{display:flex;gap:10px;align-items:center;padding:0}
+.send .cnt{font-weight:900;color:var(--g);white-space:nowrap}
+.send button{flex:1;border:0;border-radius:999px;background:var(--line);color:#fff;font:inherit;font-weight:900;font-size:17px;min-height:52px;cursor:pointer}
+dialog{border:0;border-radius:20px;max-width:520px;width:calc(100% - 32px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+dialog pre{white-space:pre-wrap;background:var(--gl);border-radius:12px;padding:12px;max-height:40vh;overflow:auto;font:14px/1.6 inherit}
+dialog .row{display:grid;gap:8px;margin-top:12px}
+dialog a,dialog button{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;font:inherit;font-weight:900;text-decoration:none;border:0;cursor:pointer}
+.lineb{background:var(--line);color:#fff}.closeb{background:var(--gl);color:var(--ink)}
+</style>
+<div class="send"><div class="w"><span class="cnt" id="cnt">0品目</span><button id="go">確認してLINEで送る</button></div></div>
+<dialog id="dlg">
+<h3 style="color:var(--g);font-size:20px">送る内容の確認</h3>
+<p id="msg" style="margin:6px 0;font-size:14px;color:var(--sub)"></p>
+<pre id="out"></pre>
+<div class="row">
+<a class="lineb" id="lineGo" href="https://lin.ee/OFWq8jl">LINEを開いて送る</a>
+<button class="closeb" id="close">もどって直す</button>
+</div>
+</dialog>
+
+<script>
+{
+const S=[
+ {n:'初期',a:'5〜6か月ごろ',h:'なめらかにつぶした状態',c:[
+  ['穀類',['米','うどん','そうめん','麩','食パン']],
+  ['芋類',['じゃがいも','さつまいも','かぼちゃ']],
+  ['野菜類',['きゃべつ','大根','人参','玉葱','かぶ','ほうれんそう','こまつな','ブロッコリー','トマト','冬瓜','白菜','きゅうり','カリフラワー','チンゲン菜']],
+  ['豆類',['豆腐','高野豆腐','きなこ']],
+  ['魚介類',['しらす','鯛','ひらめ','カレイ']],
+  ['果物',['りんご','バナナ']],
+  ['その他',['昆布だし','麦茶','片栗粉']]]},
+ {n:'中期',a:'7〜8か月ごろ',h:'舌でつぶせる固さ',c:[
+  ['穀類',['スパゲティ・マカロニ','小麦粉','米粉']],
+  ['卵類',['卵黄']],
+  ['芋類',['里芋']],
+  ['野菜類',['ピーマン','おくら','アスパラ','いんげん','茄子','ズッキーニ','クリームコーン','パプリカ','レタス']],
+  ['豆類',['そら豆','グリンピース']],
+  ['魚介類',['鮭','まぐろ','ツナ水煮']],
+  ['果物',['ぶどう','みかん','オレンジ']],
+  ['海藻類',['焼きのり・青のり','わかめ']],
+  ['乳製品',['無糖ヨーグルト']],
+  ['肉類',['鶏ささみ']],
+  ['その他',['しょうゆ','味噌','かつおだし','煮干しだし','塩','納豆','豆乳（無調整）']]]},
+ {n:'後期',a:'9〜11か月ごろ',h:'歯ぐきでつぶせる固さ',note:'豆類は薄皮を取って細かくしてお試しください。',c:[
+  ['穀類',['パン粉','コーンフレーク']],
+  ['卵類',['全卵']],
+  ['芋類',['春雨']],
+  ['野菜・きのこ類',['きぬさや','とうもろこし','しいたけ','しめじ','えのき','エリンギ','舞茸','マッシュルーム','なめこ','水菜','ねぎ・小ねぎ','もやし']],
+  ['豆類',['大豆（煮）','枝豆','小豆','おから']],
+  ['魚介類',['さわら','ぶり','かじき']],
+  ['果物',['キウイ','いちご','すいか']],
+  ['海藻類',['ひじき','もずく']],
+  ['肉類',['鶏（胸・もも）','豚肉（ヒレ・もも）','豚・鶏肉（挽肉）']],
+  ['乳製品',['牛乳（調理用）','プロセスチーズ','シュレッドチーズ','粉チーズ','バター']],
+  ['その他',['砂糖','かつお節','油','ケチャップ','ホットケーキミックス']]]},
+ {n:'完了期',a:'12〜18か月ごろ',h:'歯ぐきでかめる固さ',c:[
+  ['穀類',['中華麺','バターロール','餃子・春巻きの皮','ビーフン','オートミール','玄米']],
+  ['芋類',['こんにゃく','しらたき']],
+  ['野菜・きのこ類',['にんにく','しょうが','コーン粒','セロリ','れんこん','ごぼう','たけのこ','にら','干ししいたけ','切り干し大根']],
+  ['豆類',['油揚げ','厚揚げ']],
+  ['魚介類',['あじ','いわし','さば','さんま','赤魚','いか','えび・桜エビ','かに','かまぼこ・ちくわ','はんぺん','あさり','ツナ油漬','魚肉ソーセージ']],
+  ['果物',['なし','メロン','桃','柿','フルーツ缶詰']],
+  ['海藻類',['昆布類']],
+  ['肉類',['豚・鶏（バラ・ロース）','ハム','ベーコン','ウィンナー']],
+  ['乳製品',['牛乳（飲用）','生クリーム','飲むヨーグルト']],
+  ['その他',['マヨネーズ','ソース類','カレー・ハヤシ・シチュールウ','ごま油','中華だし・コンソメ','みりん・料理酒','酢','抹茶パウダー','ココア','ゼラチン・寒天','ジャム','ごま','梅干し','塩麹','ゆかり','野菜ジュース']]]},
+ {n:'とびたて独自',a:'麹・だしの材料',h:'',note:'米麹は、甘麹・麹調味料・出汁粉末など、ほぼすべての麹調味料に使います。米麹：後期から、市販の米麹甘酒（砂糖・アルコール不使用）を少量。いりこ：完了期から、だしではなく細かく刻んだ身を少量。青じそ：完了期から、細かく刻んで料理に少量。',c:[
+  ['麹',['米麹']],['魚介類',['いりこ（煮干し）']],['野菜類',['青じそ']]]}
+];
+const B=['米','昆布だし','しょうゆ','味噌','塩','かつおだし','煮干しだし','かつお節','昆布類','みりん・料理酒','干ししいたけ','切り干し大根','米麹','いりこ（煮干し）','青じそ'];
+const K=['甘麹','塩麹','紫蘇麹（青じそ麹）','だれ麹（万能だれ麹）'];
+const KO=['使ってOK','まだ使わないで','相談したい'];
+const SH=['ペースト・なめらか','つぶつぶが残る','みじん切り','粗く刻む','大人に近い大きさ'];
+const HD=['舌でつぶせる（豆腐くらい）','歯ぐきでつぶせる（バナナくらい）','歯ぐきでかめる（肉だんごくらい）','ほぼ大人と同じ'];
+const $=id=>document.getElementById(id);
+let id=0;
+$('stages').innerHTML=S.map((s,i)=>`<section id="s${i}"><h2>${s.n}<small>${s.a}</small></h2>${s.h?`<p class="hint">固さの目安：${s.h}</p>`:''}${s.note?`<p class="hint">${s.note}</p>`:''}<div class="bulk"><button type="button" data-all="${i}">この段階をすべてチェック</button><button type="button" data-none="${i}">はずす</button></div>${s.c.map(([c,f])=>`<div class="cat">${c}</div><div class="grid">${f.map(x=>`<label class="chk"><input type="checkbox" data-s="${i}" value="${x}" id="f${id++}">${x}${B.includes(x)?'<span class="star">★</span>':''}</label>`).join('')}</div>`).join('')}</section>`).join('');
+$('kojiList').innerHTML=K.map((k,i)=>`<div class="kr"><b>${k}</b><div class="opts">${KO.map(o=>`<label><input type="radio" name="k${i}" value="${o}">${o}</label>`).join('')}</div></div>`).join('');
+const radios=(el,name,arr)=>{$(el).innerHTML=arr.map(o=>`<label><input type="radio" name="${name}" value="${o}">${o}</label>`).join('')};
+radios('shape','shape',SH);radios('hard','hard',HD);
+const KEY='tobitate-food-v1';
+const save=()=>{try{const d={child:$('child').value,parent:$('parent').value,menu:$('menu').value,like:$('like').value,worry:$('worry').value,f:[...document.querySelectorAll('input:checked')].map(e=>e.id||e.name+'='+e.value)};localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
+const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;['child','parent','menu','like','worry'].forEach(k=>$(k).value=d[k]||'');d.f.forEach(x=>{if(x.includes('=')){const[n,v]=x.split('=');const e=document.querySelector(`input[name="${n}"][value="${v}"]`);if(e)e.checked=true}else{const e=$(x);if(e)e.checked=true}})}catch(e){}};
+const count=()=>{$('cnt').textContent=document.querySelectorAll('#stages input:checked').length+'品目'};
+document.addEventListener('change',()=>{count();save()});
+document.addEventListener('input',save);
+document.addEventListener('click',e=>{const a=e.target.dataset.all,n=e.target.dataset.none;if(a!==undefined||n!==undefined){document.querySelectorAll(`input[data-s="${a??n}"]`).forEach(c=>c.checked=a!==undefined);count();save()}});
+const val=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value||'未回答';
+const build=()=>{const L=['【食材チェック】','お子さま：'+($('child').value||'未記入'),'保護者：'+($('parent').value||'未記入'),''];
+ S.forEach((s,i)=>{const v=[...document.querySelectorAll(`input[data-s="${i}"]:checked`)].map(c=>c.value);L.push(`■${s.n}（${v.length}品目）`,v.length?v.join('、'):'なし','')});
+ const bc=[...document.querySelectorAll('#stages input:checked')].map(c=>c.value).filter(v=>B.includes(v));const bm=B.filter(v=>!bc.includes(v));L.push(`■調味料・だしの材料（★）確認済み ${bc.length}/${B.length}`,bm.length?'未確認：'+bm.join('、'):'すべて確認済み','');L.push('■麹調味料');K.forEach((k,i)=>L.push(`${k}：${val('k'+i)}`));
+ L.push('','■直近のおうちでのごはん','形状：'+val('shape'),'かたさ：'+val('hard'),'最近のメニュー：'+($('menu').value||'未記入'),'好み・様子：'+($('like').value||'未記入'),'気になる様子があった食材：'+($('worry').value||'なし'));
+ return L.join('\n')};
+$('go').addEventListener('click',async()=>{const t=build();$('out').textContent=t;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+ $('msg').textContent=ok?'内容をコピーしました。LINEを開いて、トークに貼り付けて送信してください。':'下の内容を長押しでコピーして、LINEのトークに貼り付けて送信してください。';
+ try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}});
+$('close').addEventListener('click',()=>$('dlg').close());
+load();count();
+}
+</script>
+</body>
+</html>

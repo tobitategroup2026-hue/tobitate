@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一時預かり かんたんガイド｜とびたて！保育園</title>
+<meta name="claude:search" content="保育園の一時預かりの空き状況カレンダーと、料金・時間・予約・キャンセル・持ち物などのよくある質問を検索して確認できるページ。0歳と1歳以上の空きを○△×で週ごとに表示し、LINE予約ボタンがある。写真が背景に溶ける、クリームと緑のやわらかいデザイン。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#13211a);--card:light-dark(#ffffff,#1a2b21);--ink:light-dark(#1f2a24,#eef3ea);--sub:light-dark(#4b5a51,#b9c7bc);--g:light-dark(#3e6b4f,#8cc29d);--gl:light-dark(#eef4ea,#1d3326);--y:#f2c14e;--yl:light-dark(#fff4d6,#3a3020);--line:#06c755;--no:light-dark(#b8b0a6,#6b6660)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{line-height:1.3;margin:0;text-wrap:balance}
+.w{max-width:760px;margin:0 auto;padding:0 16px}
+html{scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top img{display:block;width:100%;height:min(34vh,300px);object-fit:cover;object-position:50% 40%;-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 100%);mask-image:linear-gradient(180deg,#000 40%,transparent 100%)}
+.top .w{margin-top:-70px;position:relative;text-align:center}
+.top b{display:inline-block;background:var(--bg);color:var(--g);border-radius:999px;padding:4px 14px;font-size:14px}
+.top h1{font-size:30px;margin:8px 0 6px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.jump a{text-decoration:none;color:var(--g);font-weight:900;background:var(--card);border:2px solid var(--gl);border-radius:999px;padding:8px 16px;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<header class="top">
+<img src="img/paint.jpg" alt="">
+<div class="w">
+<b>とびたて！保育園</b>
+<h1>一時預かり<br>かんたんガイド</h1>
+<div class="jump"><a href="#aki">空き状況</a><a href="#ryokin">料金・時間</a><a href="#yoyaku">予約のしかた</a><a href="#qa">よくある質問</a></div>
+</div>
+</header>
+
+<style>
+section{padding:28px 0}
+section h2{font-size:23px;color:var(--g);margin-bottom:10px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--sub);margin-bottom:10px}
+.mon{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 10px}
+.mon b{font-size:20px}
+.mon button{border:2px solid var(--gl);background:var(--card);color:var(--g);border-radius:999px;min-height:44px;min-width:44px;font:inherit;font-weight:900;cursor:pointer}
+.mon button:disabled{opacity:.35;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.cal .h{text-align:center;font-weight:900;color:var(--sub);font-size:14px}
+.d{background:var(--card);border-radius:14px;padding:6px 4px;text-align:center;border:2px solid var(--gl);min-height:84px}
+.d .n{font-weight:900;font-size:15px}
+.d .r{display:flex;justify-content:center;gap:4px;font-size:12px;color:var(--sub);line-height:1.5}
+.d .r i{font-style:normal;font-weight:900;font-size:15px;width:1.2em}
+.o{color:#2e8b57}.t{color:#d08a00}.x{color:var(--no)}
+.d.off{background:transparent;border-style:dashed;color:var(--no)}
+.d .m{font-size:11px;color:var(--sub);line-height:1.3}
+.d.empty{visibility:hidden}
+.upd{font-size:13px;color:var(--sub);margin-top:8px}
+.cta{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;background:var(--line);color:#fff;font-weight:900;text-decoration:none;margin-top:16px}
+.sample{display:inline-block;font-size:12px;background:var(--yl);border-radius:8px;padding:2px 8px;margin-left:6px;color:var(--sub)}
+</style>
+<section id="aki"><div class="w">
+<h2>空き状況</h2>
+<div class="legend"><span><b class="o">○</b> 空きあり</span><span><b class="t">△</b> 残りわずか</span><span><b class="x">×</b> 満員</span><span>上段：0歳　下段：1歳以上</span></div>
+<div class="mon"><button id="prev" aria-label="前の月">◀</button><b id="mtitle"></b><button id="next" aria-label="次の月">▶</button></div>
+<div class="cal" id="cal"></div>
+<p class="upd" id="upd"></p>
+<a class="cta" href="https://lin.ee/OFWq8jl">空いている日をLINEで予約する</a>
+</div></section>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden}
+.tbl th,.tbl td{padding:12px 12px;border-bottom:1px solid var(--gl);text-align:left;vertical-align:top}
+.tbl th small,.tbl td small{color:var(--sub);font-weight:500;font-size:13px}
+.tbl th{width:42%;color:var(--sub);font-weight:700;background:var(--gl)}
+.tbl td b{font-size:17px}
+.fill{background:#ffe58a;color:#1f2a24;border-radius:6px;padding:0 6px;font-weight:700}
+</style>
+<section id="ryokin" style="background:var(--gl)"><div class="w">
+<h2>料金・時間</h2>
+<table class="tbl">
+<tr><th>半日（給食つき）<br><small>8:30〜12:30</small></th><td><b>5,000円</b></td></tr>
+<tr><th>1日（給食つき）<br><small>8:30〜15:30</small></th><td><b>8,000円</b></td></tr>
+<tr><th>半日（給食なし）<br><small>8:30〜11:00<br>0歳ミルクの方は8:30〜12:00</small></th><td><b>3,500円</b></td></tr>
+<tr><th>1日（給食なし）<br><small>お弁当・おやつ持ち込みの方 8:30〜15:30<br>0歳ミルクの方は8:30〜15:00</small></th><td><b>5,000円</b></td></tr>
+<tr><th>回数券（給食つき）</th><td><b>5回 24,000円</b><br><b>10回 45,000円</b><br><small>1枚で半日（給食つき）1回。1日（給食つき）は1枚＋3,000円。購入から3か月有効</small></td></tr>
+<tr><th>はじめての方</th><td>児童登録料 <b>3,000円</b></td></tr>
+<tr><th>お支払い</th><td>PayPay（当日の朝までに決済）<br>または現金（当日の朝までにお振込み、または手渡し）</td></tr>
+<tr><th>キャンセル</th><td>2日前まで：<b>無料</b><br>前日：<b>50%</b><br>当日・連絡なし：<b>100%</b><br><small>体調不良で当日の朝8:00までにご連絡いただいた場合は、1か月以内の空いている日に1回振替できます</small></td></tr>
+<tr><th>対象</th><td>生後6か月から</td></tr>
+</table>
+</div></section>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{background:var(--card);border-radius:18px;padding:14px 16px 14px 60px;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.steps b{display:block}
+.steps a{color:var(--g);font-weight:900}
+</style>
+<section id="yoyaku"><div class="w">
+<h2>予約のしかた</h2>
+<ol class="steps">
+<li><b>空き状況を見る</b>このページの上のカレンダーで、空いている日を確かめてください。</li>
+<li><b>LINEで予約する</b>ご希望の日、お子さまのお名前と月齢、半日か1日かを送ってください。翌月分の予約は毎月15日から受け付けます（15日が土日の場合は次の平日から）。</li>
+<li><b>はじめての方は食材チェックを送る</b><a href="food.html">食材チェック</a>をスマホでして、LINEで送ってください。はじめての方は<a href="nagare.html">慣らしの流れ</a>もご覧ください。</li>
+<li><b>園から確定のお返事</b>月齢と空きを確認して、LINEでお返事します。</li>
+</ol>
+</div></section>
+
+<style>
+#qa{background:var(--gl)}
+.search{width:100%;font:inherit;font-size:16px;border:2px solid var(--g);border-radius:999px;padding:12px 18px;min-height:50px;background:var(--card);color:var(--ink);margin-bottom:12px}
+details{background:var(--card);border-radius:16px;padding:14px 18px;margin-bottom:8px}
+summary{font-weight:900;cursor:pointer;min-height:28px}
+details p{margin:8px 0 0;color:var(--sub)}
+.none{color:var(--sub);text-align:center}
+</style>
+<section id="qa"><div class="w">
+<h2>よくある質問</h2>
+<input class="search" id="q" type="search" placeholder="キーワードで探す（例：キャンセル、熱、持ち物）" aria-label="よくある質問を検索">
+<div id="faq"></div>
+<p class="none" id="none" hidden>見つかりませんでした。LINEで気軽に聞いてください。</p>
+</div></section>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bg);border-top:2px solid var(--gl);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bar a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;font-weight:900;text-decoration:none;font-size:15px}
+</style>
+<div class="bar"><a href="https://lin.ee/OFWq8jl" style="background:#06c755;color:#fff">LINEで予約・相談</a><a href="#aki" style="background:#f2c14e;color:#1f2a24">空き状況を見る</a></div>
+
+<script>
+{
+/* ===== 空き状況の設定 =====
+   Googleスプレッドシートを「ウェブに公開」→「CSV」にしたURLを下の '' の中に貼ると、自動で読み込みます。
+   列：日付(2027/1/6), 0歳(○△×), 1歳以上(○△×), メモ(休園など)
+   URLが空のときは、下の DATA を表示します。 */
+const SHEET_CSV='';
+const DATA=`日付,0歳,1歳以上,メモ
+2027/1/5,○,○,
+2027/1/6,×,△,
+2027/1/7,△,○,
+2027/1/8,○,×,
+2027/1/12,×,○,
+2027/1/13,○,○,
+2027/1/14,×,△,
+2027/1/15,○,○,`;
+const SAMPLE=true;
+const FAQ=[
+['対象は何か月からですか？','生後6か月からお預かりできます。'],
+['当日の予約はできますか？','空きがあればお受けできる場合があります。LINEでご相談ください。'],
+['予約はいつからできますか？','翌月分を毎月15日から受け付けています（15日が土日の場合は次の平日から）。'],
+['キャンセルはいつまでですか？','2日前までは無料です。前日は50%、当日と連絡のないキャンセルは100%いただきます。体調不良で当日の朝8:00までにご連絡いただいた場合は、1か月以内の空いている日に1回振替できます。'],
+['熱があるときは？','37.5℃以上のときはお預かりできません。お預かり中に37.5℃以上になった場合は、お迎えをお願いします。'],
+['持ち物は？','帽子、靴、水筒、オムツ5枚以上、おしりふき、ループ付きタオル、汚れ物袋、着替え2組ほど。給食がある方は、回数分の小さめの乾いたおしぼり用ハンカチ。ミルクの方は、飲む分の粉ミルク（小分け）と哺乳瓶2本以上。'],
+['給食は食べられますか？','はじめての方は、食材チェックと調理員との面談のあとから給食をお出しします。給食なし（8:30〜11:00）なら、その前でもお預かりできます。'],
+['食物アレルギーがあります','面談でお話をうかがい、対応を決めます。まずはLINEでご相談ください。'],
+['回数券の有効期限は？','購入から3か月です。'],
+['回数券は何に使えますか？','給食つきの回数券（5回24,000円・10回45,000円）は、1枚で半日（給食つき）1回、1日（給食つき）は1枚＋3,000円です。給食なしのご利用は、その都度のお支払いです。'],
+['支払い方法は？','PayPay（当日の朝までに決済）、または現金（当日の朝までにお振込み、または手渡し）です。'],
+['働いていなくても使えますか？','はい。理由は問いません。'],
+['兄弟で一緒に預けられますか？','月齢によって空きが違うため、LINEでご相談ください。']
+];
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const parse=t=>t.trim().split(/\r?\n/).slice(1).map(l=>l.split(',')).filter(r=>r[0]).map(([d,a,b,m])=>{const[y,mo,da]=d.trim().split(/[\/\-]/).map(Number);return{y,mo,da,a:(a||'').trim(),b:(b||'').trim(),m:(m||'').trim()}});
+let rows=[],months=[],mi=0;
+const cls=v=>v==='○'?'o':v==='△'?'t':'x';
+const draw=()=>{const [y,mo]=months[mi]||[];if(!y){$('cal').innerHTML='<p>準備中です。</p>';return}
+ $('mtitle').innerHTML=`${y}年${mo}月`+(SAMPLE&&!SHEET_CSV?'<span class="sample">表示例</span>':'');
+ $('prev').disabled=mi<=0;$('next').disabled=mi>=months.length-1;
+ const map={};rows.filter(r=>r.y===y&&r.mo===mo).forEach(r=>map[r.da]=r);
+ let h=['月','火','水','木','金'].map(x=>`<div class="h">${x}</div>`).join('');
+ const last=new Date(y,mo,0).getDate();let first=true;
+ for(let d=1;d<=last;d++){const wd=new Date(y,mo-1,d).getDay();if(wd===0||wd===6)continue;
+  if(first){for(let k=1;k<wd;k++)h+='<div class="d empty"></div>';first=false}
+  const r=map[d];
+  if(!r){h+=`<div class="d off"><div class="n">${d}</div><div class="m">受付前</div></div>`;continue}
+  if(r.m&&!r.a&&!r.b){h+=`<div class="d off"><div class="n">${d}</div><div class="m">${esc(r.m)}</div></div>`;continue}
+  h+=`<div class="d"><div class="n">${d}</div><div class="r">0歳<i class="${cls(r.a)}">${esc(r.a||'×')}</i></div><div class="r">1歳〜<i class="${cls(r.b)}">${esc(r.b||'×')}</i></div>${r.m?`<div class="m">${esc(r.m)}</div>`:''}</div>`}
+ $('cal').innerHTML=h};
+const init=t=>{rows=parse(t);const set=new Set(rows.map(r=>r.y*100+r.mo));months=[...set].sort().map(v=>[Math.floor(v/100),v%100]);
+ const now=new Date(),cur=now.getFullYear()*100+now.getMonth()+1;const i=months.findIndex(([y,m])=>y*100+m>=cur);mi=i<0?months.length-1:i;draw()};
+$('prev').onclick=()=>{if(mi>0){mi--;draw()}};$('next').onclick=()=>{if(mi<months.length-1){mi++;draw()}};
+if(SHEET_CSV){fetch(SHEET_CSV).then(r=>r.text()).then(t=>{init(t);$('upd').textContent='最新の空き状況を表示しています。変わることがあるので、予約はLINEで確定します。'}).catch(()=>{init(DATA)})}else{init(DATA);$('upd').textContent='予約はLINEで確定します。空き状況は変わることがあります。'}
+const renderFaq=q=>{const k=q.trim();const list=FAQ.filter(([a,b])=>!k||(a+b).includes(k));$('faq').innerHTML=list.map(([a,b],i)=>`<details${k&&i===0?' open':''}><summary>${esc(a)}</summary><p>${esc(b).replace(/【(.*?)】/g,'<span class="fill">【$1】</span>')}</p></details>`).join('');$('none').hidden=list.length>0};
+$('q').addEventListener('input',e=>renderFaq(e.target.value));renderFaq('');
+}
+</script>
+</body>
+</html>

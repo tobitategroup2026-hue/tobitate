@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今月の献立｜とびたて！保育園</title>
+<meta name="claude:search" content="保育園の今月の給食献立を見るページ。毎月差し替える献立表の画像と、料理ごとに使う調味料・だしの見方、食材チェックとLINEへのボタンがある。緑と黄色の明るい配色でスマホ向け。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13211a);--ink:light-dark(#1f2a24,#eef3ea);--sub:light-dark(#4b5a51,#b9c7bc);--g:light-dark(#3e6b4f,#8cc29d);--gl:light-dark(#e7f1e3,#1d3326);--yl:light-dark(#fff4d6,#3a3020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+.w{max-width:860px;margin:0 auto;padding:0 16px}
+header{background:var(--gl);padding:24px 0}
+header b{color:var(--g)}h1{font-size:30px;margin:4px 0 6px;line-height:1.3}
+header p{margin:0;color:var(--sub)}
+.menu{margin:20px auto;border-radius:20px;overflow:hidden;background:var(--yl);min-height:240px;display:flex;align-items:center;justify-content:center}
+.menu img{display:block;width:100%;height:auto}
+.empty{padding:40px 20px;text-align:center;color:var(--sub)}
+.box{background:var(--gl);border-radius:20px;padding:16px 18px;margin:16px 0}
+.box h2{font-size:19px;color:var(--g);margin:0 0 6px}
+.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:20px 0 40px}
+.btns a{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;font-weight:900;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<b>とびたて！保育園</b>
+<h1>今月の献立</h1>
+<p>毎月、献立ができたらこのページを更新します。画像は拡大して見られます。</p>
+</div></header>
+<main class="w">
+<div class="menu"><img src="kondate.png" alt="今月の給食献立表" onerror="this.parentNode.innerHTML='<p class=&quot;empty&quot;>今月の献立は準備中です。できあがったらLINEでお知らせします。</p>'"></div>
+<div class="box">
+<h2>調味料・だしも確認してください</h2>
+<p style="margin:0">献立の「調味料・だし」の欄に、料理ごとに使う園の手作り調味料（出汁粉末、だれ麹など）を書いています。材料は食材チェックの<b style="color:#e0563c">★</b>の食材です。まだ試していない食材があれば、その料理は別のものに替えて対応します。</p>
+</div>
+<div class="btns">
+<a href="food.html" style="background:#f2c14e;color:#1f2a24">食材チェックをする</a>
+<a href="https://lin.ee/OFWq8jl" style="background:#06c755;color:#fff">LINEで質問する</a>
+</div>
+</main>
+</body>
+</html>
