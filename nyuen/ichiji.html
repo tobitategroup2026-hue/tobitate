@@ -135,7 +135,7 @@ details p{margin:8px 0 0;color:var(--sub)}
    Googleスプレッドシートを「ウェブに公開」→「CSV」にしたURLを下の '' の中に貼ると、自動で読み込みます。
    列：日付(2027/1/6), 0歳(○△×), 1歳以上(○△×), メモ(休園など)
    URLが空のときは、下の DATA を表示します。 */
-const SHEET_CSV='';
+const SHEET_CSV='https://docs.google.com/spreadsheets/d/1IxJ6FAOl8Oq5nW7miVJ1PIrNfuKTI16NfMWvH1fZAJI/gviz/tq?tqx=out:csv&gid=0&headers=1';
 const DATA=`日付,0歳,1歳以上,メモ
 2027/1/5,○,○,
 2027/1/6,×,△,
@@ -163,7 +163,7 @@ const FAQ=[
 ];
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const parse=t=>t.trim().split(/\r?\n/).slice(1).map(l=>l.split(',')).filter(r=>r[0]).map(([d,a,b,m])=>{const[y,mo,da]=d.trim().split(/[\/\-]/).map(Number);return{y,mo,da,a:(a||'').trim(),b:(b||'').trim(),m:(m||'').trim()}});
+const parse=t=>t.trim().split(/\r?\n/).slice(1).map(l=>l.split(',').map(c=>c.replace(/^"|"$/g,'').trim())).filter(r=>r[0]).map(([d,a,b,m])=>{const[y,mo,da]=d.trim().split(/[\/\-]/).map(Number);return{y,mo,da,a:(a||'').trim(),b:(b||'').trim(),m:(m||'').trim()}});
 let rows=[],months=[],mi=0;
 const cls=v=>v==='○'?'o':v==='△'?'t':'x';
 const draw=()=>{const [y,mo]=months[mi]||[];if(!y){$('cal').innerHTML='<p>準備中です。</p>';return}
@@ -175,14 +175,14 @@ const draw=()=>{const [y,mo]=months[mi]||[];if(!y){$('cal').innerHTML='<p>準備
  for(let d=1;d<=last;d++){const wd=new Date(y,mo-1,d).getDay();if(wd===0||wd===6)continue;
   if(first){for(let k=1;k<wd;k++)h+='<div class="d empty"></div>';first=false}
   const r=map[d];
-  if(!r){h+=`<div class="d off"><div class="n">${d}</div><div class="m">受付前</div></div>`;continue}
+  if(!r||(!r.a&&!r.b&&!r.m)){h+=`<div class="d off"><div class="n">${d}</div><div class="m">受付前</div></div>`;continue}
   if(r.m&&!r.a&&!r.b){h+=`<div class="d off"><div class="n">${d}</div><div class="m">${esc(r.m)}</div></div>`;continue}
   h+=`<div class="d"><div class="n">${d}</div><div class="r">0歳<i class="${cls(r.a)}">${esc(r.a||'×')}</i></div><div class="r">1歳〜<i class="${cls(r.b)}">${esc(r.b||'×')}</i></div>${r.m?`<div class="m">${esc(r.m)}</div>`:''}</div>`}
  $('cal').innerHTML=h};
 const init=t=>{rows=parse(t);const set=new Set(rows.map(r=>r.y*100+r.mo));months=[...set].sort().map(v=>[Math.floor(v/100),v%100]);
  const now=new Date(),cur=now.getFullYear()*100+now.getMonth()+1;const i=months.findIndex(([y,m])=>y*100+m>=cur);mi=i<0?months.length-1:i;draw()};
 $('prev').onclick=()=>{if(mi>0){mi--;draw()}};$('next').onclick=()=>{if(mi<months.length-1){mi++;draw()}};
-if(SHEET_CSV){fetch(SHEET_CSV).then(r=>r.text()).then(t=>{init(t);$('upd').textContent='最新の空き状況を表示しています。変わることがあるので、予約はLINEで確定します。'}).catch(()=>{init(DATA)})}else{init(DATA);$('upd').textContent='予約はLINEで確定します。空き状況は変わることがあります。'}
+if(SHEET_CSV){fetch(SHEET_CSV+'&t='+Date.now()).then(r=>r.text()).then(t=>{if(t.trim().startsWith('<'))throw 0;init(t);$('upd').textContent='最新の空き状況を表示しています。変わることがあるので、予約はLINEで確定します。'}).catch(()=>{$('mtitle').textContent='';$('prev').hidden=true;$('next').hidden=true;$('cal').innerHTML='<p style="grid-column:1/-1">空き状況はLINEでお問い合わせください。</p>'})}else{init(DATA);$('upd').textContent='予約はLINEで確定します。空き状況は変わることがあります。'}
 const renderFaq=q=>{const k=q.trim();const list=FAQ.filter(([a,b])=>!k||(a+b).includes(k));$('faq').innerHTML=list.map(([a,b],i)=>`<details${k&&i===0?' open':''}><summary>${esc(a)}</summary><p>${esc(b).replace(/【(.*?)】/g,'<span class="fill">【$1】</span>')}</p></details>`).join('');$('none').hidden=list.length>0};
 $('q').addEventListener('input',e=>renderFaq(e.target.value));renderFaq('');
 }
