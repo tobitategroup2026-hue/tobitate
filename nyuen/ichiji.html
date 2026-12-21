@@ -165,7 +165,7 @@ const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const parse=t=>t.trim().split(/\r?\n/).slice(1).map(l=>l.split(',').map(c=>c.replace(/^"|"$/g,'').trim())).filter(r=>r[0]).map(([d,a,b,m])=>{const[y,mo,da]=d.trim().split(/[\/\-]/).map(Number);return{y,mo,da,a:(a||'').trim(),b:(b||'').trim(),m:(m||'').trim()}});
 let rows=[],months=[],mi=0;
-const cls=v=>v==='○'?'o':v==='△'?'t':'x';
+const cls=v=>/[×xX✕]/.test(v)||!v?'x':/[△▲]/.test(v)?'t':'o';
 const draw=()=>{const [y,mo]=months[mi]||[];if(!y){$('cal').innerHTML='<p>準備中です。</p>';return}
  $('mtitle').innerHTML=`${y}年${mo}月`+(SAMPLE&&!SHEET_CSV?'<span class="sample">表示例</span>':'');
  $('prev').disabled=mi<=0;$('next').disabled=mi>=months.length-1;
