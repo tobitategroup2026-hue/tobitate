@@ -89,6 +89,7 @@ body{padding-bottom:76px}
 .cmp thead th{font-size:14px;color:var(--sub)}
 .cmp .us{background:var(--yl);font-weight:900;color:var(--ink)}
 .cmp thead .us{color:var(--g);font-size:16px;border-radius:14px 14px 0 0}
+@media(max-width:520px){.cmp table{font-size:13px}.cmp th,.cmp td{padding:10px 4px}.cmp th:first-child,.cmp td:first-child{width:19%}}
 .cmp small{display:block;text-align:center;color:var(--sub);margin-top:12px;font-size:13px}
 .cmp td small{margin-top:2px;font-size:12px;font-weight:500}
 .cmp .why2{max-width:860px;margin:20px auto 0;text-align:left;color:var(--ink);background:var(--yl);border-radius:16px;padding:16px 20px}
@@ -96,17 +97,23 @@ body{padding-bottom:76px}
 .cmp .why2 ul{margin:0;padding-left:1.2em}
 .cmp .why2 li{margin-bottom:8px;color:var(--sub)}
 .cmp .why2 li b{display:block;color:var(--ink)}
+.cmp .pick{max-width:860px;margin:16px auto 0;text-align:left;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cmp .pick>p{grid-column:1/-1;margin:0;font-weight:900;color:var(--g)}
+.cmp .pk{background:#fff;border:2px solid var(--gl);border-radius:16px;padding:14px 16px;color:var(--sub);font-size:15px}
+.cmp .pk b{display:block;color:var(--ink);margin-bottom:4px}
+.cmp thead small{display:block;margin:2px 0 0;font-size:11px;font-weight:500}
 </style>
 <section class="cmp"><div class="w">
 <h2>ほかの預け先との、ちがい</h2>
 <table>
-<thead><tr><th></th><th>こども誰でも通園</th><th>一時預かり</th><th class="us">とびたて週2</th></tr></thead>
+<thead><tr><th></th><th>こども誰でも通園</th><th>一時預かり<small>（一般的な施設）</small></th><th class="us">とびたて週2</th></tr></thead>
 <tbody>
-<tr><td>料金の目安</td><td>1時間あたりの料金<small>自治体により異なります</small></td><td>1時間あたりの料金<small>施設により異なります</small></td><td class="us">月45,000円<small>給食・おやつ・お昼寝つき</small></td></tr>
-<tr><td>使える時間</td><td>自治体ごとに上限あり</td><td>予約が取れた日</td><td class="us">月およそ70時間</td></tr>
-<tr><td>曜日</td><td>その都度</td><td>その都度</td><td class="us">毎週決まった曜日</td></tr>
-<tr><td>給食・お昼寝</td><td>施設による</td><td>施設による</td><td class="us">毎回あり</td></tr>
+<tr><td>目的</td><td>園での経験を広げる</td><td>用事や急な必要のとき</td><td class="us">毎週のくらしの中で、育ちを見守る</td></tr>
+<tr><td>通い方</td><td>枠の中で、その都度</td><td>空いた日を、その都度</td><td class="us">毎週決まった曜日に、定期的に</td></tr>
+<tr><td>お子さまの環境</td><td>施設による</td><td>日により、顔ぶれが変わることも</td><td class="us">0〜2歳だけ・定員14名。いつもの先生と友だち</td></tr>
+<tr><td>ごはん・お昼寝</td><td>施設による</td><td>施設による</td><td class="us">毎回、手作りの有機給食とお昼寝</td></tr>
 <tr><td>お仕事の条件</td><td>なし</td><td>理由が必要な場合あり</td><td class="us">なし</td></tr>
+<tr><td>料金</td><td>自治体により異なる</td><td>施設により異なる</td><td class="us">月45,000円<small>給食・おやつ・お昼寝つき</small></td></tr>
 </tbody></table>
 <div class="why2">
 <p>料金だけを比べると、とびたては高めです。その差は、次のところにあります。</p>
@@ -117,7 +124,12 @@ body{padding-bottom:76px}
 <li><b>選んだおもちゃと、手作りの空間</b>発達の目的を考えて選んだおもちゃと、手作りの保育空間で過ごします。</li>
 </ul>
 </div>
-<small>誰でも通園・一時預かりの内容と料金は、自治体や施設によって異なります。とびたての金額は、週2コースの月額です。</small>
+<div class="pick">
+<p>どちらが合うか、迷ったら</p>
+<div class="pk"><b>一時預かりが合う方</b>月に1〜2回、用事や息抜きのときだけ預けたい。まずは一時預かりから試せます。</div>
+<div class="pk"><b>週2コースが合う方</b>毎週決まった曜日に、同じ場所で、食とくらしのリズムを整えたい。</div>
+</div>
+<small>誰でも通園・一時預かりの内容と料金は、自治体や施設によって異なります。「一般的な施設」の内容は、施設によって異なります。とびたての金額は、週2コースの月額です。</small>
 </div></section>
 
 <style>
