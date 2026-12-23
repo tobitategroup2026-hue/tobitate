@@ -20,6 +20,10 @@ section{padding:56px 16px}.w{max-width:1080px;margin:0 auto}
 .btn.sub{background:var(--gd)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+/* LINEなど外部リンクが #ways 付きで開いても、いちばん上から表示する */
+try{if(location.hash==="#ways"){history.replaceState(null,"",location.pathname+location.search);window.scrollTo(0,0);addEventListener("load",function(){window.scrollTo(0,0)})}}catch(e){}
+</script>
 </head>
 <body>
 
